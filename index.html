@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voltforge — PC Components</title>
+  <meta name="description" content="Voltforge is a demo storefront for PC components: CPUs, graphics cards, motherboards, memory, storage and more.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="promo-bar">Free shipping on orders over $500 · Demo store, no real orders are placed</div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo" aria-label="Voltforge home">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="currentColor"/></svg>
+        <span>Volt<b>forge</b></span>
+      </a>
+
+      <label class="search">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="search" type="search" placeholder="Search components, brands, specs…" autocomplete="off" aria-label="Search products">
+      </label>
+
+      <nav class="header-nav">
+        <a href="#catalog">Shop</a>
+        <a href="#deals">Deals</a>
+        <a href="#support">Support</a>
+      </nav>
+
+      <button id="cart-button" class="cart-button" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.5" fill="currentColor"/><circle cx="17" cy="20" r="1.5" fill="currentColor"/></svg>
+        <span>Cart</span>
+        <span id="cart-count" class="cart-count" hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow">New season hardware</span>
+          <h1>Build the PC you actually want.</h1>
+          <p>Processors, graphics cards, memory and everything in between. In stock, fairly priced and shipped fast.</p>
+          <div class="hero-actions">
+            <a href="#catalog" class="btn btn-primary">Shop components</a>
+            <a href="#deals" class="btn btn-ghost">See today's deals</a>
+          </div>
+          <ul class="hero-stats">
+            <li><b id="stat-products">0</b><span>products</span></li>
+            <li><b>24h</b><span>dispatch</span></li>
+            <li><b>3 yr</b><span>warranty</span></li>
+          </ul>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 320 320">
+            <defs>
+              <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/>
+              </linearGradient>
+            </defs>
+            <g stroke="url(#chip)" stroke-width="6" stroke-linecap="round">
+              <path d="M110 40v40M160 40v40M210 40v40M110 240v40M160 240v40M210 240v40M40 110h40M40 160h40M40 210h40M240 110h40M240 160h40M240 210h40"/>
+            </g>
+            <rect x="80" y="80" width="160" height="160" rx="22" fill="#141a2e" stroke="url(#chip)" stroke-width="6"/>
+            <rect x="118" y="118" width="84" height="84" rx="12" fill="url(#chip)" opacity=".9"/>
+            <path d="M166 132 144 164h14l-4 24 22-32h-14z" fill="#0b0f1c"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="perks container" aria-label="Store benefits">
+      <div class="perk"><b>Free shipping</b><span>On orders over $500</span></div>
+      <div class="perk"><b>30-day returns</b><span>No questions asked</span></div>
+      <div class="perk"><b>Build support</b><span>Compatibility checks by real builders</span></div>
+      <div class="perk"><b>Secure checkout</b><span>Cards, PayPal and financing</span></div>
+    </section>
+
+    <section id="deals" class="container section">
+      <div class="section-head">
+        <h2>Today's deals</h2>
+        <p>Limited-time prices on popular parts.</p>
+      </div>
+      <div id="deals-grid" class="grid"></div>
+    </section>
+
+    <section id="catalog" class="container section">
+      <div class="section-head">
+        <h2>All components</h2>
+        <p id="result-count"></p>
+      </div>
+
+      <div class="toolbar">
+        <div id="categories" class="chips" role="tablist" aria-label="Categories"></div>
+        <label class="sort">
+          <span>Sort by</span>
+          <select id="sort">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="rating">Top rated</option>
+            <option value="name">Name</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="grid" class="grid"></div>
+      <p id="empty" class="empty" hidden>No products match your search. <button id="clear-filters" class="link">Clear filters</button></p>
+    </section>
+
+    <section id="support" class="container section support">
+      <div>
+        <h2>Not sure what fits your build?</h2>
+        <p>Send us your parts list and we'll check socket, clearance and power requirements before you buy.</p>
+      </div>
+      <form id="newsletter" class="newsletter">
+        <input type="email" required placeholder="you@example.com" aria-label="Email address">
+        <button class="btn btn-primary" type="submit">Get build tips</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Voltforge. Demo storefront: products, prices and stock are for illustration only.</span>
+      <span>Product names are trademarks of their respective owners.</span>
+    </div>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div id="overlay" class="overlay" hidden></div>
+  <aside id="cart" class="drawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Your cart</h2>
+      <button id="cart-close" class="icon-btn" aria-label="Close cart">✕</button>
+    </div>
+    <div id="cart-items" class="drawer-body"></div>
+    <div class="drawer-foot">
+      <dl class="totals">
+        <div><dt>Subtotal</dt><dd id="t-subtotal">$0.00</dd></div>
+        <div><dt>Shipping</dt><dd id="t-shipping">$0.00</dd></div>
+        <div><dt>Estimated tax</dt><dd id="t-tax">$0.00</dd></div>
+        <div class="grand"><dt>Total</dt><dd id="t-total">$0.00</dd></div>
+      </dl>
+      <button id="checkout-button" class="btn btn-primary btn-block">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Product details -->
+  <dialog id="product-dialog" class="dialog">
+    <button class="icon-btn dialog-close" data-close aria-label="Close">✕</button>
+    <div id="product-detail"></div>
+  </dialog>
+
+  <!-- Checkout -->
+  <dialog id="checkout-dialog" class="dialog dialog-narrow">
+    <button class="icon-btn dialog-close" data-close aria-label="Close">✕</button>
+    <div id="checkout-content"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
